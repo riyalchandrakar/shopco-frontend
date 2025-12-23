@@ -1,34 +1,65 @@
-export default function Footer() {
+export default function FooterWithNewsletter() {
   return (
-    <footer className="py-12 border-t">
-      <div className="max-w-7xl mx-auto px-4 text-sm text-muted grid md:grid-cols-4 gap-6">
-        <div>
-          <h3 className="text-black font-bold text-xl mb-2">SHOP.CO</h3>
-          <p>We have clothes that suits your style.</p>
-        </div>
+    <footer className="relative bg-[#F2F0F1] pt-32 pb-12">
+      
+      {/* NEWSLETTER (OVERLAPPING BOX) */}
+      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-full max-w-[1240px] px-6 z-10">
+        <div className="bg-black rounded-3xl p-10 flex items-center justify-between gap-8">
+          
+          <h3 className="text-white text-2xl font-black max-w-md">
+            STAY UPTO DATE ABOUT <br /> OUR LATEST OFFERS
+          </h3>
 
-        <div>
-          <h4 className="font-semibold text-black mb-2">Company</h4>
-          <p>About</p>
-          <p>Career</p>
-        </div>
-
-        <div>
-          <h4 className="font-semibold text-black mb-2">Help</h4>
-          <p>Customer Support</p>
-          <p>Terms & Conditions</p>
-        </div>
-
-        <div>
-          <h4 className="font-semibold text-black mb-2">Resources</h4>
-          <p>Free eBooks</p>
-          <p>Youtube Playlist</p>
+          <div className="flex flex-col gap-3 w-full max-w-sm">
+            <input
+              type="email"
+              placeholder="Enter your email address"
+              className="rounded-full px-5 py-3 text-sm"
+            />
+            <button className="bg-white rounded-full py-3 text-sm font-semibold">
+              Subscribe to Newsletter
+            </button>
+          </div>
         </div>
       </div>
 
-      <p className="text-center text-xs mt-8 text-muted">
-        Shop.co © 2000–2023, All Rights Reserved
-      </p>
+      {/* FOOTER CONTENT */}
+      <div className="max-w-[1240px] mx-auto px-6 relative z-0">
+        
+        <div className="grid grid-cols-5 gap-8 mb-10">
+          
+          {/* Brand */}
+          <div className="col-span-2">
+            <h4 className="font-black text-xl mb-4">SHOP.CO</h4>
+            <p className="text-sm text-black/60 max-w-sm">
+              We have clothes that suits your style and which you're proud to wear.
+            </p>
+          </div>
+
+          {/* Links */}
+          <FooterCol title="COMPANY" items={["About", "Features", "Works", "Career"]} />
+          <FooterCol title="HELP" items={["Customer Support", "Delivery Details", "Terms & Conditions", "Privacy Policy"]} />
+          <FooterCol title="RESOURCES" items={["Free eBooks", "Development Tutorial", "How to - Blog", "Youtube Playlist"]} />
+        </div>
+
+        <div className="border-t pt-6 text-sm text-black/60 flex justify-between">
+          <p>Shop.co © 2000–2023, All Rights Reserved</p>
+          <p>Payments</p>
+        </div>
+      </div>
     </footer>
+  );
+}
+
+function FooterCol({ title, items }) {
+  return (
+    <div>
+      <h5 className="font-semibold mb-4">{title}</h5>
+      <ul className="space-y-2 text-sm text-black/60">
+        {items.map((i) => (
+          <li key={i}>{i}</li>
+        ))}
+      </ul>
+    </div>
   );
 }
