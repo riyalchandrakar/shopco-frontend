@@ -1,6 +1,5 @@
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
-import Stats from "../components/Stats";
 import ProductSection from "../components/ProductSection";
 import DressStyle from "../components/DressStyle";
 import Testimonials from "../components/Testimonials";
@@ -12,7 +11,6 @@ export default function Home() {
     <>
       <Navbar />
       <Hero />
-      <Stats />
       <ProductSection title="NEW ARRIVALS" />
       <ProductSection title="TOP SELLING" />
       <DressStyle />
