@@ -1,21 +1,25 @@
-export default function ProductSection({ title }) {
-  return (
-    <section className="py-12">
-      <div className="max-w-7xl mx-auto px-4">
-        <h2 className="text-3xl font-black mb-8">{title}</h2>
+import ProductCard from "./ProductCard";
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="border rounded-xl p-4">
-              <div className="bg-secondary h-48 rounded-lg mb-4" />
-              <h4 className="font-semibold">Product Name</h4>
-              <p className="text-sm text-muted">$120</p>
-            </div>
+export default function ProductSection({ title, products }) {
+  return (
+    <section className="py-20">
+      <div className="max-w-[1240px] mx-auto px-6">
+
+        {/* Title */}
+        <h2 className="text-3xl font-black text-center mb-12">
+          {title}
+        </h2>
+
+        {/* Cards */}
+        <div className="grid grid-cols-4 gap-8">
+          {products.map((product) => (
+            <ProductCard key={product.id} {...product} />
           ))}
         </div>
 
-        <div className="text-center mt-8">
-          <button className="border px-8 py-3 rounded-full">
+        {/* View All */}
+        <div className="flex justify-center mt-12">
+          <button className="px-8 py-3 border rounded-full text-sm">
             View All
           </button>
         </div>
