@@ -9,19 +9,31 @@ export default function ProductCard({
   return (
     <div>
       {/* Image box */}
-      <div className="relative bg-[#F2F0F1] rounded-2xl h-[280px] flex items-center justify-center">
-        <img src={image} alt={name} className="h-[220px] object-contain" />
+      <div
+        className="
+          relative bg-[#F2F0F1] rounded-2xl
+          h-[240px] md:h-[280px]
+          flex items-center justify-center
+        "
+      >
+        <img
+          src={image}
+          alt={name}
+          className="h-[180px] md:h-[220px] object-contain"
+        />
 
         {discount && (
-          <span className="absolute bottom-4 right-4 bg-red-100 text-red-600 text-xs px-3 py-1 rounded-full">
+          <span className="absolute bottom-3 right-3 bg-red-100 text-red-600 text-xs px-3 py-1 rounded-full">
             {discount}
           </span>
         )}
       </div>
 
       {/* Product info */}
-      <div className="mt-4">
-        <p className="text-sm font-semibold">{name}</p>
+      <div className="mt-3 md:mt-4">
+        <p className="text-sm font-semibold leading-snug">
+          {name}
+        </p>
 
         {/* Rating */}
         <div className="flex items-center gap-1 mt-1">
@@ -36,7 +48,7 @@ export default function ProductCard({
         </div>
 
         {/* Price */}
-        <div className="flex items-center gap-2 mt-2">
+        <div className="flex items-center gap-2 mt-1 md:mt-2">
           <span className="font-bold">${price}</span>
           {oldPrice && (
             <span className="text-sm text-black/40 line-through">

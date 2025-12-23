@@ -10,6 +10,8 @@ import { topSelling } from "../data/topSelling";
 export default function Home() {
   return (
     <>
+    <div className="overflow-x-hidden max-w-full">
+
       <Navbar />
       <Hero />
       <ProductSection title="NEW ARRIVALS" products={newArrivals} />
@@ -17,6 +19,8 @@ export default function Home() {
       <DressStyle />
       <Testimonials />
       <Footer />
+      </div>
+
     </>
   );
 }
