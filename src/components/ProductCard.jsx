@@ -12,14 +12,14 @@ export default function ProductCard({
       <div
         className="
           relative bg-[#F2F0F1] rounded-2xl
-          h-[240px] md:h-[280px]
+          h-[220px] md:h-[260px] lg:h-[280px]
           flex items-center justify-center
         "
       >
         <img
           src={image}
           alt={name}
-          className="h-[180px] md:h-[220px] object-contain"
+          className="h-[170px] md:h-[200px] lg:h-[220px] object-contain"
         />
 
         {discount && (
@@ -30,7 +30,7 @@ export default function ProductCard({
       </div>
 
       {/* Product info */}
-      <div className="mt-3 md:mt-4">
+      <div className="mt-3 lg:mt-4">
         <p className="text-sm font-semibold leading-snug">
           {name}
         </p>
@@ -48,7 +48,7 @@ export default function ProductCard({
         </div>
 
         {/* Price */}
-        <div className="flex items-center gap-2 mt-1 md:mt-2">
+        <div className="flex items-center gap-2 mt-1 lg:mt-2">
           <span className="font-bold">${price}</span>
           {oldPrice && (
             <span className="text-sm text-black/40 line-through">

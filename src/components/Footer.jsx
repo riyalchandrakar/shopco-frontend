@@ -1,3 +1,18 @@
+import {
+  FaTwitter,
+  FaFacebookF,
+  FaInstagram,
+  FaGithub,
+} from "react-icons/fa";
+
+import {
+  SiVisa,
+  SiMastercard,
+  SiPaypal,
+  SiApplepay,
+  SiGooglepay,
+} from "react-icons/si";
+
 export default function FooterWithNewsletter() {
   return (
     <footer className="relative bg-[#F2F0F1] pt-24 md:pt-32 pb-12">
@@ -50,9 +65,17 @@ export default function FooterWithNewsletter() {
           {/* Brand */}
           <div className="col-span-2 md:col-span-2">
             <h4 className="font-black text-xl mb-4">SHOP.CO</h4>
-            <p className="text-sm text-black/60 max-w-sm">
+            <p className="text-sm text-black/60 max-w-sm mb-4">
               We have clothes that suits your style and which you're proud to wear.
             </p>
+
+            {/* SOCIAL ICONS */}
+            <div className="flex gap-4 text-black/70">
+              <FaTwitter className="cursor-pointer hover:text-black" />
+              <FaFacebookF className="cursor-pointer hover:text-black" />
+              <FaInstagram className="cursor-pointer hover:text-black" />
+              <FaGithub className="cursor-pointer hover:text-black" />
+            </div>
           </div>
 
           {/* Links */}
@@ -83,14 +106,23 @@ export default function FooterWithNewsletter() {
         {/* Bottom Bar */}
         <div
           className="
-            border-t pt-6 text-sm text-black/60
+            border-t pt-6
             flex flex-col md:flex-row
-            gap-2 md:gap-0
-            justify-between items-center md:items-start
+            gap-4 md:gap-0
+            items-center justify-between
+            text-sm text-black/60
           "
         >
           <p>Shop.co © 2000–2023, All Rights Reserved</p>
-          <p>Payments</p>
+
+          {/* PAYMENT ICONS */}
+          <div className="flex gap-3 text-xl text-black/70">
+            <SiVisa />
+            <SiMastercard />
+            <SiPaypal />
+            <SiApplepay />
+            <SiGooglepay />
+          </div>
         </div>
       </div>
     </footer>
@@ -103,7 +135,9 @@ function FooterCol({ title, items }) {
       <h5 className="font-semibold mb-3 md:mb-4">{title}</h5>
       <ul className="space-y-2 text-sm text-black/60">
         {items.map((i) => (
-          <li key={i}>{i}</li>
+          <li key={i} className="cursor-pointer hover:text-black">
+            {i}
+          </li>
         ))}
       </ul>
     </div>

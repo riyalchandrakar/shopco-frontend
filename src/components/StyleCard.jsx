@@ -9,12 +9,14 @@ export default function StyleCard({ title, image, className, position }) {
         className={`w-full h-full object-cover ${position}`}
       />
 
-      <span className="
-        absolute top-4 left-4
-        md:top-6 md:left-6
-        text-base md:text-lg
-        font-semibold text-black
-      ">
+      <span
+        className="
+          absolute top-4 left-4
+          lg:top-6 lg:left-6
+          text-base lg:text-lg
+          font-semibold text-black
+        "
+      >
         {title}
       </span>
     </div>

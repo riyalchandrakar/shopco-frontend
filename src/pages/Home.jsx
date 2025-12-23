@@ -1,3 +1,4 @@
+import AnnouncementBar from "../components/AnnouncementBar";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import ProductSection from "../components/ProductSection";
@@ -9,9 +10,9 @@ import { topSelling } from "../data/topSelling";
 
 export default function Home() {
   return (
-    <>
+  
     <div className="overflow-x-hidden max-w-full">
-
+      <AnnouncementBar />
       <Navbar />
       <Hero />
       <ProductSection title="NEW ARRIVALS" products={newArrivals} />
@@ -21,6 +22,6 @@ export default function Home() {
       <Footer />
       </div>
 
-    </>
+  
   );
 }
